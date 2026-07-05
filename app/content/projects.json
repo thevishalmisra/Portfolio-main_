@@ -1,0 +1,28 @@
+[
+  {
+    "id": "1",
+    "title": "SyncBoard",
+    "year": "",
+    "description": "Developed a real-time collaborative whiteboard application enabling multi-user drawing and synchronized canvas updates using React, Socket.IO, Express.js, and MongoDB with room-based collaboration.",
+    "image": "/project/syncboard.png",
+    "gitUrl": "https://github.com/thevishalmisra/SyncBoard",
+    "deployUrl": ""
+  },
+  {
+    "id": "2",
+    "title": "CityLinker",
+    "year": "",
+    "description": "City-Link is a scalable full-stack application that enables live city-bus tracking, ETA prediction, schedule management, ticket and parcel booking, all in one seamless experience",
+    "image": "/project/citylinker.png",
+    "gitUrl": "https://github.com/thevishalmisra/CityLinker"
+  },
+  {
+    "id": "3",
+    "title": "Medicare +",
+    "year": "",
+    "description": "A full-stack healthcare management platform for booking appointments, managing medications, scheduling medical tests, accessing reports, and interacting with an AI healthcare assistant, built with React, TypeScript, Node.js, Express.js, and MongoDB.",
+    "image": "/project/medicare.png",
+    "gitUrl": "https://github.com/thevishalmisra/Medicare-plus-",
+    "deployUrl": ""
+  }
+]

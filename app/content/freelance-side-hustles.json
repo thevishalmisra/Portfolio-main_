@@ -1,0 +1,16 @@
+[
+  {
+    "title": "Hackathon Finalist",
+    "entity": "Aldea Challenge, AKTU",
+    "description": "Ranked among the top 50 teams statewide, representing IMSEC at a 24-hour state-level hackathon.",
+    "year": "2024",
+    "isCurrent": false
+  },
+  {
+    "title": "2nd Place Winner",
+    "entity": "Project Expo, IMSEC",
+    "description": "Represented the Computer Science Department at the department-level Project Expo and secured 2nd place as Project Team Lead.",
+    "year": "2026",
+    "isCurrent": false
+  }
+]
