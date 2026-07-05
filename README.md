@@ -1,38 +1,91 @@
-# Vishal Raman's Portfolio
+# Vishal Raman — Software Engineer & Web Developer Portfolio
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+A premium, interactive, and visually stunning 2.5D portfolio website built with **Next.js**, **React**, **TypeScript**, and **Framer Motion**. Designed with modern typography, smooth interactive layouts, glassmorphism card components, physics-based hover effects, and custom audio feedback.
 
-## Getting Started
+Live Code Repository: [github.com/thevishalmisra/Portfolio-main_](https://github.com/thevishalmisra/Portfolio-main_)
 
-First, run the development server:
+---
 
+## ✨ Features
+
+- **🌀 Interactive Hero Canvas & Proximity Typography**: Custom text tracking variables that dynamically shift font-weight based on the visitor's cursor distance using advanced bounding algorithms.
+- **🎴 2.5D Interactive Profile Card**: An advanced card layout featuring:
+  - Real-time mouse/device tilt-and-shine physics.
+  - Custom glassmorphic blur and light refraction overlays.
+  - Custom dynamic favicon system.
+- **🎓 Education Corner**: A clean, elegant academic timeline card showing a B.Tech in Computer Science & Engineering from I.M.S. Engineering College (IMSEC) affiliated with AKTU (2022 — 2026).
+- **📂 Interactive Accordion Projects Section**: Accordion layout displaying custom premium mockup interfaces for:
+  - **SyncBoard**: A real-time collaborative digital whiteboard application.
+  - **CityLinker**: A scalable city transit tracking and booking system.
+  - **Medicare+**: A full-stack health dashboard with AI medical assistant.
+- **💼 Works & Hackathons Timeline**: Interactive tilt cards mapping professional experience (including Software Developer Intern at Tata Steel, Jamshedpur) and awards (Aldea Challenge AKTU Finalist, Project Expo 2nd Place).
+- **👥 Crowd Animation Canvas**: An animated bottom graphic inside the Contact section showing randomly generated walking characters powered by **GSAP** ticker updates on an HTML5 canvas.
+- **🔉 Audio Feedback**: Discrete, immersive audio clicks that play during navigation and hover events.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Next.js (App Router)](https://nextjs.org/)
+- **Core Library**: [React 19](https://react.dev/) & [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) & Vanilla CSS variables
+- **Animations**: [Framer Motion](https://www.framer.com/motion/) & [GSAP](https://gsap.com/)
+- **State & Themes**: `next-themes` (Dark/Light mode support)
+- **Icons**: `react-icons` & `lucide-react`
+
+---
+
+## 🚀 Getting Started
+
+Follow these steps to run the portfolio website locally on your computer:
+
+### 1. Prerequisites
+Ensure you have [Node.js](https://nodejs.org/) installed (v18 or higher is recommended).
+
+### 2. Clone the Repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/thevishalmisra/Portfolio-main_.git
+cd Portfolio-main_
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Install Dependencies
+Install all package dependencies using npm:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Run the Development Server
+Start the local Next.js development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 5. Access the Web Application
+Open your browser and navigate to:
+* **[http://localhost:3000](http://localhost:3000)**
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 📂 Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+├── app/
+│   ├── components/       # Reusable React components (Navbar, Screen, ProfileCard, etc.)
+│   │   └── sections/     # Main page components (Home, About, Works, Projects, Contact)
+│   ├── content/          # Portfolio JSON data records (Experience, Projects, Side-hustles)
+│   ├── context/          # Context providers for global states (Preloader, Active View)
+│   ├── utils/            # Helper utility scripts (e.g. sound effect manager)
+│   ├── layout.tsx        # HTML metadata and root font definitions
+│   ├── globals.css       # Core typography tokens and fluid layout classes
+│   ├── icon.tsx          # Dynamic favicon generator route
+│   └── page.tsx          # Main entry route importing layout wrapper
+├── public/
+│   ├── project/          # Custom mockups for project cards
+│   ├── sounds/           # Navigation sound files
+│   └── self.png          # About section profile picture
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📝 License
+This project is open-source and available under the MIT License. Feel free to customize and use it for your own portfolio.
