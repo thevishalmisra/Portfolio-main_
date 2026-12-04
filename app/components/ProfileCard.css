@@ -255,6 +255,13 @@
   transition: transform 120ms ease-out;
 }
 
+.about-profile-card .pc-avatar-content .avatar {
+  height: 100%;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+
 .pc-avatar-content::before {
   content: "";
   position: absolute;

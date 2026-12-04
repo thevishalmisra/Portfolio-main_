@@ -173,6 +173,9 @@ export default function About() {
 
           <div className="flex justify-center md:justify-end">
             <ProfileCard
+              className="about-profile-card"
+              avatarUrl="/about-portrait-cutout.png"
+              miniAvatarUrl="/self.png"
               name="Vishal Raman"
               title="Software Engineer"
               handle="thevishalmisra"
