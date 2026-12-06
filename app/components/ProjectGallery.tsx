@@ -134,18 +134,6 @@ export default function ProjectGallery() {
 
                         {/* Action Buttons - Bottom Right */}
                         <div className="absolute bottom-6 right-6 flex gap-3 z-30 pointer-events-auto">
-                          {project.gitUrl && (
-                            <a
-                              href={project.gitUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="p-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white hover:text-black transition-all duration-300 transform hover:scale-110"
-                              title="View Code"
-                              onClick={(e) => e.stopPropagation()} // Prevent clicking the card
-                            >
-                              <Github className="w-5 h-5" />
-                            </a>
-                          )}
                           {project.deployUrl && (
                             <a
                               href={project.deployUrl}
@@ -156,6 +144,18 @@ export default function ProjectGallery() {
                               onClick={(e) => e.stopPropagation()} // Prevent clicking the card
                             >
                               <Globe className="w-5 h-5" />
+                            </a>
+                          )}
+                          {project.gitUrl && (
+                            <a
+                              href={project.gitUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white hover:text-black transition-all duration-300 transform hover:scale-110"
+                              title="View Code"
+                              onClick={(e) => e.stopPropagation()} // Prevent clicking the card
+                            >
+                              <Github className="w-5 h-5" />
                             </a>
                           )}
                         </div>
@@ -235,18 +235,6 @@ export default function ProjectGallery() {
 
                         {/* Action Buttons */}
                         <div className="absolute bottom-4 right-4 flex gap-3 z-30 pointer-events-auto">
-                          {project.gitUrl && (
-                            <a
-                              href={project.gitUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="p-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white hover:text-black transition-all"
-                              title="View Code"
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              <Github className="w-4 h-4" />
-                            </a>
-                          )}
                           {project.deployUrl && (
                             <a
                               href={project.deployUrl}
@@ -257,6 +245,18 @@ export default function ProjectGallery() {
                               onClick={(e) => e.stopPropagation()}
                             >
                               <Globe className="w-4 h-4" />
+                            </a>
+                          )}
+                          {project.gitUrl && (
+                            <a
+                              href={project.gitUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white hover:text-black transition-all"
+                              title="View Code"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <Github className="w-4 h-4" />
                             </a>
                           )}
                         </div>

@@ -6,7 +6,7 @@
     "description": "Developed a real-time collaborative whiteboard application enabling multi-user drawing and synchronized canvas updates using React, Socket.IO, Express.js, and MongoDB with room-based collaboration.",
     "image": "/project/syncboard.png",
     "gitUrl": "https://github.com/thevishalmisra/SyncBoard",
-    "deployUrl": ""
+    "deployUrl": "https://sync-board-vert-xi.vercel.app/"
   },
   {
     "id": "2",
