@@ -35,7 +35,9 @@
     "title": "Medicare +",
     "year": "",
     "description": "A full-stack healthcare management platform for booking appointments, managing medications, scheduling medical tests, accessing reports, and interacting with an AI healthcare assistant, built with React, TypeScript, Node.js, Express.js, and MongoDB.",
-    "image": "/project/medicare.png",
+    "image": "/project/medicare-home.png",
+    "imageLayout": "full-screenshot",
+    "titleInImage": true,
     "gitUrl": "https://github.com/thevishalmisra/Medicare-plus-",
     "deployUrl": ""
   }

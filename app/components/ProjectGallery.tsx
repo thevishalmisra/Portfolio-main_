@@ -13,7 +13,7 @@ interface Project {
   year: string;
   description: string;
   image?: string;
-  imageLayout?: "screenshot" | "logo";
+  imageLayout?: "screenshot" | "full-screenshot" | "logo";
   titleInImage?: boolean;
 
   gitUrl?: string;
@@ -78,7 +78,8 @@ function ProjectPreview({
   const [imageSettled, setImageSettled] = useState(false);
   const reduceMotion = useReducedMotion();
   const showDetails = isActive && (!project.image || imageSettled);
-  const isScreenshot = project.imageLayout === "screenshot";
+  const cropScreenshot = project.imageLayout === "screenshot";
+  const isScreenshot = cropScreenshot || project.imageLayout === "full-screenshot";
   const isLogo = project.imageLayout === "logo";
   const markImageSettled = () => setImageSettled(true);
 
@@ -97,7 +98,7 @@ function ProjectPreview({
           className={
             isLogo
               ? "absolute left-1/2 top-[41%] h-[42%] w-[40%] max-w-44 -translate-x-1/2 -translate-y-1/2"
-              : isScreenshot
+              : cropScreenshot
                 ? "absolute inset-y-0 left-1/2 w-[200%] -translate-x-1/2"
                 : "absolute inset-0"
           }
@@ -110,7 +111,7 @@ function ProjectPreview({
             sizes={
               isLogo
                 ? "(max-width: 639px) 40vw, 176px"
-                : isScreenshot
+                : cropScreenshot
                   ? "(max-width: 1023px) 200vw, 100vw"
                   : "(max-width: 1023px) 100vw, 65vw"
             }
