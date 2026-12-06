@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { useTheme } from "next-themes";
 
 interface CrowdCanvasProps {
   src?: string;
@@ -20,15 +19,25 @@ const configDefault = {
 // UTILS
 const randomRange = (min: number, max: number) =>
   min + Math.random() * (max - min);
-const randomIndex = (array: any[]) => randomRange(0, array.length) | 0;
-const removeFromArray = (array: any[], i: number) => array.splice(i, 1)[0];
-const removeItemFromArray = (array: any[], item: any) => {
+const randomIndex = <T,>(array: T[]) => randomRange(0, array.length) | 0;
+const removeFromArray = <T,>(array: T[], i: number) => array.splice(i, 1)[0];
+const removeItemFromArray = <T,>(array: T[], item: T) => {
   const idx = array.indexOf(item);
   if (idx !== -1) removeFromArray(array, idx);
 };
-const removeRandomFromArray = (array: any[]) =>
+const removeRandomFromArray = <T,>(array: T[]) =>
   removeFromArray(array, randomIndex(array));
-const getRandomFromArray = (array: any[]) => array[randomIndex(array)];
+
+interface Stage {
+  width: number;
+  height: number;
+}
+
+interface WalkProps {
+  startX: number;
+  startY: number;
+  endX: number;
+}
 
 // CLASSES
 class Peep {
@@ -36,7 +45,6 @@ class Peep {
   rect: number[] = [0, 0, 0, 0];
   width: number = 0;
   height: number = 0;
-  drawArgs: any[] = [];
   x: number = 0;
   y: number = 0;
   anchorY: number = 0;
@@ -52,7 +60,6 @@ class Peep {
     this.rect = rect;
     this.width = rect[2];
     this.height = rect[3];
-    this.drawArgs = [this.image, ...rect, 0, 0, this.width, this.height];
   }
 
   render(ctx: CanvasRenderingContext2D) {
@@ -81,21 +88,20 @@ const CrowdCanvas: React.FC<CrowdCanvasProps> = ({
   className = "",
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { resolvedTheme } = useTheme();
-
-  const stateRef = useRef({
-    allPeeps: [] as Peep[],
-    availablePeeps: [] as Peep[],
-    crowd: [] as Peep[],
-    stage: { width: 0, height: 0 },
-    scale: 1,
-  });
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    const state = {
+      allPeeps: [] as Peep[],
+      availablePeeps: [] as Peep[],
+      crowd: [] as Peep[],
+      stage: { width: 0, height: 0 } as Stage,
+      scale: 1,
+    };
 
     const img = document.createElement("img");
     img.src = src;
@@ -115,9 +121,9 @@ const CrowdCanvas: React.FC<CrowdCanvasProps> = ({
       const rectWidth = width / rows;
       const rectHeight = height / cols;
 
-      stateRef.current.allPeeps = [];
+      state.allPeeps = [];
       for (let i = 0; i < total; i++) {
-        stateRef.current.allPeeps.push(
+        state.allPeeps.push(
           new Peep({
             image: img,
             rect: [
@@ -138,52 +144,52 @@ const CrowdCanvas: React.FC<CrowdCanvasProps> = ({
       const realHeight = canvas.clientHeight;
       const scale = Math.max(0.5, realHeight / BASELINE_HEIGHT);
 
-      stateRef.current.stage.width = realWidth / scale;
-      stateRef.current.stage.height = realHeight / scale;
+      state.stage.width = realWidth / scale;
+      state.stage.height = realHeight / scale;
       canvas.width = realWidth * devicePixelRatio;
       canvas.height = realHeight * devicePixelRatio;
 
       // Store scale for render
-      stateRef.current.scale = scale;
+      state.scale = scale;
 
-      stateRef.current.crowd.forEach((peep) => {
+      state.crowd.forEach((peep) => {
         peep.walk?.kill();
       });
 
-      stateRef.current.crowd = [];
-      stateRef.current.availablePeeps = [...stateRef.current.allPeeps];
+      state.crowd = [];
+      state.availablePeeps = [...state.allPeeps];
 
       initCrowd();
     }
 
     function initCrowd() {
-      while (stateRef.current.availablePeeps.length) {
+      while (state.availablePeeps.length) {
         addPeepToCrowd().walk!.progress(Math.random());
       }
     }
 
     function addPeepToCrowd() {
-      const peep = removeRandomFromArray(stateRef.current.availablePeeps);
+      const peep = removeRandomFromArray(state.availablePeeps);
       const walk = normalWalk({
         peep,
-        props: resetPeep({ peep, stage: stateRef.current.stage }),
+        props: resetPeep({ peep, stage: state.stage }),
       }).eventCallback("onComplete", () => {
         removePeepFromCrowd(peep);
         addPeepToCrowd();
       });
 
       peep.walk = walk;
-      stateRef.current.crowd.push(peep);
-      stateRef.current.crowd.sort((a, b) => a.anchorY - b.anchorY);
+      state.crowd.push(peep);
+      state.crowd.sort((a, b) => a.anchorY - b.anchorY);
       return peep;
     }
 
     function removePeepFromCrowd(peep: Peep) {
-      removeItemFromArray(stateRef.current.crowd, peep);
-      stateRef.current.availablePeeps.push(peep);
+      removeItemFromArray(state.crowd, peep);
+      state.availablePeeps.push(peep);
     }
 
-    function resetPeep({ stage, peep }: { stage: any; peep: Peep }) {
+    function resetPeep({ stage, peep }: { stage: Stage; peep: Peep }) {
       const direction = Math.random() > 0.5 ? 1 : -1;
       const offsetY = 100 - 250 * gsap.parseEase("power2.in")(Math.random());
       const startY = stage.height - peep.height + offsetY;
@@ -207,7 +213,7 @@ const CrowdCanvas: React.FC<CrowdCanvasProps> = ({
       return { startX, startY, endX };
     }
 
-    function normalWalk({ peep, props }: { peep: Peep; props: any }) {
+    function normalWalk({ peep, props }: { peep: Peep; props: WalkProps }) {
       const { startY, endX } = props;
       const xDuration = 10;
       const yDuration = 0.25;
@@ -232,10 +238,10 @@ const CrowdCanvas: React.FC<CrowdCanvasProps> = ({
       if (!canvas || !ctx) return;
       canvas.width = canvas.width; // Clear/Reset
       ctx.save();
-      const scale = stateRef.current.scale || 1;
+      const scale = state.scale || 1;
       ctx.scale(devicePixelRatio * scale, devicePixelRatio * scale);
 
-      stateRef.current.crowd.forEach((peep) => {
+      state.crowd.forEach((peep) => {
         peep.render(ctx);
       });
 
@@ -245,7 +251,7 @@ const CrowdCanvas: React.FC<CrowdCanvasProps> = ({
     return () => {
       window.removeEventListener("resize", resize);
       gsap.ticker.remove(render);
-      stateRef.current.crowd.forEach((p) => p.walk?.kill());
+      state.crowd.forEach((p) => p.walk?.kill());
     };
   }, [src, rows, cols]);
 

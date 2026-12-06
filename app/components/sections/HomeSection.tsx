@@ -36,7 +36,7 @@ export default function Home() {
 
         {/* role */}
         <p className="font-serif italic fluid-fs-copy-lg text-foreground/55">
-          Software Engineer &amp; Full-Stack Developer
+          Software Engineer &amp; AI Full-Stack Developer
         </p>
 
         <span className="h-px w-10 bg-foreground/20" />

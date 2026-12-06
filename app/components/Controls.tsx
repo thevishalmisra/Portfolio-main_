@@ -1,19 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { toggleMute, getMuteState } from "../utils/sound";
 import { useTheme } from "next-themes";
 
-export default function Controls() {
-  const [isMuted, setIsMuted] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const { setTheme, resolvedTheme } = useTheme();
+const subscribeToHydration = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
-  useEffect(() => {
-    setMounted(true);
-    setIsMuted(getMuteState());
-  }, []);
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (updateCallback: () => void) => {
+    ready: Promise<void>;
+  };
+};
+
+export default function Controls() {
+  const [isMuted, setIsMuted] = useState(getMuteState);
+  const mounted = useSyncExternalStore(
+    subscribeToHydration,
+    getClientSnapshot,
+    getServerSnapshot
+  );
+  const { setTheme, resolvedTheme } = useTheme();
 
   const handleSoundToggle = () => {
     const newState = toggleMute();
@@ -21,8 +30,10 @@ export default function Controls() {
   };
 
   const handleThemeToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
-    // @ts-ignore
-    if (!document.startViewTransition) {
+    const startViewTransition = (document as ViewTransitionDocument)
+      .startViewTransition;
+
+    if (!startViewTransition) {
       setTheme(resolvedTheme === "dark" ? "light" : "dark");
       return;
     }
@@ -46,8 +57,7 @@ export default function Controls() {
 
     const isToDark = resolvedTheme !== "dark"; // Current is not dark, so we are going TO dark
 
-    // @ts-ignore
-    const transition = document.startViewTransition(() => {
+    const transition = startViewTransition.call(document, () => {
       setTheme(isToDark ? "dark" : "light");
     });
 
