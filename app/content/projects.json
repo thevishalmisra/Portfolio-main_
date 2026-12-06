@@ -5,16 +5,21 @@
     "year": "",
     "description": "Developed a real-time collaborative whiteboard application enabling multi-user drawing and synchronized canvas updates using React, Socket.IO, Express.js, and MongoDB with room-based collaboration.",
     "image": "/project/syncboard-home.png",
+    "imageLayout": "screenshot",
+    "titleInImage": true,
     "gitUrl": "https://github.com/thevishalmisra/SyncBoard",
     "deployUrl": "https://sync-board-vert-xi.vercel.app/"
   },
   {
     "id": "2",
-    "title": "CityLinker",
+    "title": "LearnFlow V1",
     "year": "",
-    "description": "City-Link is a scalable full-stack application that enables live city-bus tracking, ETA prediction, schedule management, ticket and parcel booking, all in one seamless experience",
-    "image": "/project/citylinker.png",
-    "gitUrl": "https://github.com/thevishalmisra/CityLinker"
+    "description": "Built a full-stack learning platform with 30+ tutorials, real-time progress tracking, a Monaco editor with Judge0 execution in 8 languages, and a Gemini coding assistant.",
+    "image": "/project/learnflow-v1.png",
+    "imageLayout": "screenshot",
+    "titleInImage": true,
+    "gitUrl": "https://github.com/thevishalmisra/Learnflow-v1",
+    "deployUrl": "https://learnflow-v1.vercel.app/"
   },
   {
     "id": "3",

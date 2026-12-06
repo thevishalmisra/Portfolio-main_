@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import { motion } from "framer-motion";
+import { useState, useCallback, type MouseEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useMediaQuery } from "../hooks/use-media-query";
 import Image from "next/image";
 import { Github, Globe } from "lucide-react";
@@ -13,12 +13,145 @@ interface Project {
   year: string;
   description: string;
   image: string;
+  imageLayout?: "screenshot";
+  titleInImage?: boolean;
 
   gitUrl?: string;
   deployUrl?: string;
 }
 
 const projects = projectsData as Project[];
+
+function ProjectLinks({
+  project,
+  className,
+}: {
+  project: Project;
+  className?: string;
+}) {
+  const linkClassName =
+    "rounded-full border border-white/20 bg-white/10 p-2 text-white backdrop-blur-md transition-all hover:bg-white hover:text-black lg:p-3 lg:duration-300 lg:hover:scale-110";
+  const stopCardClick = (event: MouseEvent<HTMLAnchorElement>) =>
+    event.stopPropagation();
+
+  return (
+    <div className={`flex shrink-0 gap-3 ${className ?? ""}`}>
+      {project.deployUrl && (
+        <a
+          href={project.deployUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClassName}
+          title="View Live Project"
+          aria-label={`View ${project.title} live`}
+          onClick={stopCardClick}
+        >
+          <Globe className="size-4 lg:size-5" />
+        </a>
+      )}
+      {project.gitUrl && (
+        <a
+          href={project.gitUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClassName}
+          title="View Code"
+          aria-label={`View ${project.title} code on GitHub`}
+          onClick={stopCardClick}
+        >
+          <Github className="size-4 lg:size-5" />
+        </a>
+      )}
+    </div>
+  );
+}
+
+function ProjectPreview({
+  project,
+  isActive,
+  showTitle = false,
+}: {
+  project: Project;
+  isActive: boolean;
+  showTitle?: boolean;
+}) {
+  const [imageSettled, setImageSettled] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const showDetails = isActive && imageSettled;
+  const isScreenshot = project.imageLayout === "screenshot";
+  const markImageSettled = () => setImageSettled(true);
+
+  return (
+    <div
+      className={`relative h-full w-full overflow-hidden ${isScreenshot ? "bg-[#e9edf5]" : "bg-background"}`}
+    >
+      <div
+        className={
+          isScreenshot
+            ? "absolute inset-y-0 left-1/2 w-[200%] -translate-x-1/2"
+            : "absolute inset-0"
+        }
+      >
+        <Image
+          src={project.image}
+          alt={isScreenshot ? `${project.title} homepage screenshot` : project.title}
+          fill
+          className={isScreenshot ? "object-contain" : "object-cover"}
+          sizes={
+            isScreenshot
+              ? "(max-width: 1023px) 200vw, 100vw"
+              : "(max-width: 1023px) 100vw, 65vw"
+          }
+          onLoad={markImageSettled}
+          onError={markImageSettled}
+        />
+      </div>
+
+      <motion.div
+        initial={false}
+        animate={{
+          opacity: showDetails ? 1 : 0,
+          y: showDetails || reduceMotion ? 0 : 8,
+        }}
+        transition={{
+          delay: showDetails && !reduceMotion ? 0.3 : 0,
+          duration: reduceMotion ? 0 : showDetails ? 0.3 : 0.15,
+          ease: "easeOut",
+        }}
+        inert={!showDetails}
+        className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-3 px-5 pb-5 pt-16 text-white lg:flex-row lg:items-end lg:justify-between lg:px-8 lg:pb-6"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-linear-to-t from-black/90 via-black/75 to-transparent"
+        />
+        <div className="relative min-w-0 max-w-xl space-y-1.5 drop-shadow-sm">
+          {(showTitle || project.year) && (
+            <div className="flex items-baseline gap-2">
+              {showTitle && (
+                <h3 className="text-xl font-semibold leading-tight lg:text-2xl">
+                  {project.title}
+                </h3>
+              )}
+              {project.year && (
+                <span className="text-sm font-normal text-white/75">
+                  {project.year}
+                </span>
+              )}
+            </div>
+          )}
+          <p className="text-sm leading-relaxed text-white/90 lg:text-base">
+            {project.description}
+          </p>
+        </div>
+        <ProjectLinks
+          project={project}
+          className="pointer-events-auto relative self-end"
+        />
+      </motion.div>
+    </div>
+  );
+}
 
 export default function ProjectGallery() {
   const isDesktop = useMediaQuery("(min-width: 1024px)");
@@ -34,8 +167,6 @@ export default function ProjectGallery() {
     },
     [isDesktop],
   );
-
-  const handleMouseLeave = useCallback(() => {}, []);
 
   const handleClick = useCallback((id: string) => {
     setSelectedId((prev) => (prev === id ? null : id));
@@ -73,92 +204,32 @@ export default function ProjectGallery() {
                       damping: 30,
                     }}
                     onMouseEnter={() => handleMouseEnter(project.id)}
-                    onMouseLeave={handleMouseLeave}
                     onClick={() => handleClick(project.id)}
                   >
-                    {/* Collapsed Label (Rotated) */}
-                    <motion.div
+                    {/* Vertical project label */}
+                    <div
                       className={`absolute bottom-0 left-[2vw] flex w-[68vh] origin-[0_50%] transform justify-between pr-5 text-xl font-medium leading-[2.6vw] tracking-[-0.03em] -rotate-90 text-[2vw] whitespace-nowrap ${
                         isActive
                           ? "text-foreground"
                           : "text-muted-foreground/30"
                       }`}
-                      animate={{ opacity: 1 }}
                     >
-                      <p className="label w-full border-b py-2 md:w-auto md:border-0 md:py-0">
+                      <button
+                        type="button"
+                        aria-expanded={isActive}
+                        className="label w-full cursor-pointer border-b py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 md:w-auto md:border-0 md:py-0"
+                      >
                         {project.title}
-                      </p>
-                    </motion.div>
+                      </button>
+                    </div>
 
                     {/* Expanded Content (Image + Info) */}
                     <motion.div
                       className="h-full w-full rounded-[0.6vw] object-cover p-4 md:pl-16 relative"
                       animate={{ opacity: isActive ? 1 : 0 }}
                     >
-                      <div className="h-full w-full relative rounded-xl overflow-hidden group">
-                        <Image
-                          src={project.image}
-                          alt={project.title}
-                          fill
-                          className="object-cover"
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                        />
-                        {/* Metadata stack - year + title for readability */}
-                        <div className="absolute left-4 top-4 flex max-w-[78%] flex-col gap-2 z-30">
-                          <div className="inline-flex w-fit items-center rounded-full border border-white/20 bg-black/65 px-3 py-1 text-[0.7rem] uppercase tracking-[0.22em] text-white/90 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
-                            {project.year}
-                          </div>
-                          <div className="inline-flex w-fit rounded-full border border-white/15 bg-black/60 px-3 py-2 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
-                            <p className="text-sm font-medium tracking-tight text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
-                              {project.title}
-                            </p>
-                          </div>
-                        </div>
-                        {/* Clean Image - No Text Overlay */}
-
-                        {/* Hover Overlay: Description */}
-                        <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-transparent flex items-end p-8 pb-24 pointer-events-none">
-                          <div className="text-white overflow-hidden">
-                            {isActive && (
-                              <motion.p
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.2, duration: 0.4 }} //transition delay is added to make the description appear after the image
-                                className="text-gray-200 text-lg mb-2 font-medium leading-relaxed max-w-md"
-                              >
-                                {project.description}
-                              </motion.p>
-                            )}
-                          </div>
-                        </div>
-
-                        {/* Action Buttons - Bottom Right */}
-                        <div className="absolute bottom-6 right-6 flex gap-3 z-30 pointer-events-auto">
-                          {project.deployUrl && (
-                            <a
-                              href={project.deployUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="p-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white hover:text-black transition-all duration-300 transform hover:scale-110"
-                              title="View Live Project"
-                              onClick={(e) => e.stopPropagation()} // Prevent clicking the card
-                            >
-                              <Globe className="w-5 h-5" />
-                            </a>
-                          )}
-                          {project.gitUrl && (
-                            <a
-                              href={project.gitUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="p-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white hover:text-black transition-all duration-300 transform hover:scale-110"
-                              title="View Code"
-                              onClick={(e) => e.stopPropagation()} // Prevent clicking the card
-                            >
-                              <Github className="w-5 h-5" />
-                            </a>
-                          )}
-                        </div>
+                      <div className="h-full w-full overflow-hidden rounded-xl">
+                        <ProjectPreview project={project} isActive={isActive} />
                       </div>
                     </motion.div>
                   </motion.div>
@@ -186,13 +257,17 @@ export default function ProjectGallery() {
                     onClick={() => handleClick(project.id)}
                   >
                     <motion.div
-                      className="absolute flex items-center gap-4 whitespace-nowrap text-foreground bottom-0 left-4 top-0 translate-y-0 rotate-0 z-20"
+                      className="absolute bottom-0 left-4 top-0 z-20 flex items-center whitespace-nowrap text-foreground has-focus-visible:opacity-100!"
                       style={{ width: "auto" }}
                       animate={{ opacity: isActive ? 0 : 1 }}
                     >
-                      <p className="text-lg font-medium tracking-tight">
+                      <button
+                        type="button"
+                        aria-expanded={isActive}
+                        className="cursor-pointer text-lg font-medium tracking-tight focus-visible:rounded-md focus-visible:bg-background focus-visible:outline-2 focus-visible:outline-offset-2"
+                      >
                         {project.title}
-                      </p>
+                      </button>
                     </motion.div>
 
                     <motion.div
@@ -200,67 +275,11 @@ export default function ProjectGallery() {
                       initial={false}
                       animate={{ opacity: isActive ? 1 : 0 }}
                     >
-                      <div className="h-full w-full relative overflow-hidden bg-background">
-                        <Image
-                          src={project.image}
-                          alt={project.title}
-                          fill
-                          className="object-cover"
-                          sizes="100vw"
-                        />
-                        {/* Gradient Overlay */}
-                        <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-transparent pointer-events-none" />
-
-                        {/* Description Overlay */}
-                        <div className="absolute inset-0 flex items-end p-6 pb-20 pointer-events-none">
-                          <div className="text-white overflow-hidden">
-                            <h3 className="text-2xl font-bold mb-2">
-                              {project.title}{" "}
-                              <span className="text-lg font-normal opacity-70 ml-2">
-                                {project.year}
-                              </span>
-                            </h3>
-                            {isActive && (
-                              <motion.p
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.5, duration: 0.5 }}
-                                className="text-gray-200 text-sm font-medium leading-relaxed"
-                              >
-                                {project.description}
-                              </motion.p>
-                            )}
-                          </div>
-                        </div>
-
-                        {/* Action Buttons */}
-                        <div className="absolute bottom-4 right-4 flex gap-3 z-30 pointer-events-auto">
-                          {project.deployUrl && (
-                            <a
-                              href={project.deployUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="p-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white hover:text-black transition-all"
-                              title="View Live Project"
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              <Globe className="w-4 h-4" />
-                            </a>
-                          )}
-                          {project.gitUrl && (
-                            <a
-                              href={project.gitUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="p-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white hover:text-black transition-all"
-                              title="View Code"
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              <Github className="w-4 h-4" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
+                      <ProjectPreview
+                        project={project}
+                        isActive={isActive}
+                        showTitle={!project.titleInImage}
+                      />
                     </motion.div>
                   </motion.div>
                 );
