@@ -14,9 +14,10 @@ Live Code Repository: [github.com/thevishalmisra/Portfolio-main_](https://github
   - Custom glassmorphic blur and light refraction overlays.
   - Custom dynamic favicon system.
 - **🎓 Education Corner**: A clean, elegant academic timeline card showing a B.Tech in Computer Science & Engineering from I.M.S. Engineering College (IMSEC) affiliated with AKTU (2022 — 2026).
-- **📂 Interactive Accordion Projects Section**: Accordion layout displaying custom premium mockup interfaces for:
+- **📂 Interactive Accordion Projects Section**: Accordion layout showcasing:
   - **SyncBoard**: A real-time collaborative digital whiteboard application.
   - **LearnFlow V1**: A coding tutorial platform with a browser-based editor, progress tracking, and a Gemini assistant.
+  - **X Cleaner**: A local Playwright utility for cleaning up your own X posts, replies, and reposts.
   - **Medicare+**: A full-stack health dashboard with AI medical assistant.
 - **💼 Works & Hackathons Timeline**: Interactive tilt cards mapping professional experience (including Software Developer Intern at Tata Steel, Jamshedpur) and awards (Aldea Challenge AKTU Finalist, Project Expo 2nd Place).
 - **👥 Crowd Animation Canvas**: An animated bottom graphic inside the Contact section showing randomly generated walking characters powered by **GSAP** ticker updates on an HTML5 canvas.

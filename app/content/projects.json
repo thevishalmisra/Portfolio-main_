@@ -22,6 +22,15 @@
     "deployUrl": "https://learnflow-v1.vercel.app/"
   },
   {
+    "id": "4",
+    "title": "X Cleaner",
+    "year": "",
+    "description": "Built a local Playwright utility to bulk-delete your own X posts and replies and undo reposts, with ownership checks that skip content from other accounts.",
+    "image": "/project/x-cleaner-x-logo.png",
+    "imageLayout": "logo",
+    "gitUrl": "https://github.com/thevishalmisra/X_cleaner"
+  },
+  {
     "id": "3",
     "title": "Medicare +",
     "year": "",

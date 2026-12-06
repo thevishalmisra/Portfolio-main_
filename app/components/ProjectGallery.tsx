@@ -12,8 +12,8 @@ interface Project {
   title: string;
   year: string;
   description: string;
-  image: string;
-  imageLayout?: "screenshot";
+  image?: string;
+  imageLayout?: "screenshot" | "logo";
   titleInImage?: boolean;
 
   gitUrl?: string;
@@ -77,35 +77,48 @@ function ProjectPreview({
 }) {
   const [imageSettled, setImageSettled] = useState(false);
   const reduceMotion = useReducedMotion();
-  const showDetails = isActive && imageSettled;
+  const showDetails = isActive && (!project.image || imageSettled);
   const isScreenshot = project.imageLayout === "screenshot";
+  const isLogo = project.imageLayout === "logo";
   const markImageSettled = () => setImageSettled(true);
 
   return (
     <div
       className={`relative h-full w-full overflow-hidden ${isScreenshot ? "bg-[#e9edf5]" : "bg-background"}`}
     >
-      <div
-        className={
-          isScreenshot
-            ? "absolute inset-y-0 left-1/2 w-[200%] -translate-x-1/2"
-            : "absolute inset-0"
-        }
-      >
-        <Image
-          src={project.image}
-          alt={isScreenshot ? `${project.title} homepage screenshot` : project.title}
-          fill
-          className={isScreenshot ? "object-contain" : "object-cover"}
-          sizes={
-            isScreenshot
-              ? "(max-width: 1023px) 200vw, 100vw"
-              : "(max-width: 1023px) 100vw, 65vw"
-          }
-          onLoad={markImageSettled}
-          onError={markImageSettled}
+      {(isLogo || !project.image) && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-linear-to-br from-slate-700 via-slate-900 to-slate-950"
         />
-      </div>
+      )}
+      {project.image && (
+        <div
+          className={
+            isLogo
+              ? "absolute left-1/2 top-[41%] h-[42%] w-[40%] max-w-44 -translate-x-1/2 -translate-y-1/2"
+              : isScreenshot
+                ? "absolute inset-y-0 left-1/2 w-[200%] -translate-x-1/2"
+                : "absolute inset-0"
+          }
+        >
+          <Image
+            src={project.image}
+            alt={isScreenshot ? `${project.title} homepage screenshot` : project.title}
+            fill
+            className={isLogo || isScreenshot ? "object-contain" : "object-cover"}
+            sizes={
+              isLogo
+                ? "(max-width: 639px) 40vw, 176px"
+                : isScreenshot
+                  ? "(max-width: 1023px) 200vw, 100vw"
+                  : "(max-width: 1023px) 100vw, 65vw"
+            }
+            onLoad={markImageSettled}
+            onError={markImageSettled}
+          />
+        </div>
+      )}
 
       <motion.div
         initial={false}
