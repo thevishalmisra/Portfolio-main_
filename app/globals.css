@@ -58,6 +58,10 @@
 }
 
 :root {
+  --font-geist-sans: Arial, Helvetica, sans-serif;
+  --font-geist-mono: "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+  --font-playfair: Georgia, "Times New Roman", serif;
+  --font-roboto-flex: Arial, Helvetica, sans-serif;
   --fluid-page-padding-y: clamp(5rem, 4vw + 2rem, 8rem);
   --fluid-page-gap-xs: clamp(0.5rem, 0.35vw + 0.35rem, 0.875rem);
   --fluid-page-gap-sm: clamp(0.875rem, 0.7vw + 0.5rem, 1.25rem);

@@ -1,11 +1,11 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useRef } from "react";
 import companyExperienceData from "../../content/company-experience.json";
 import freelanceSideHustlesData from "../../content/freelance-side-hustles.json";
 import Container from "../Container";
 import Screen from "../Screen";
-import { ChevronDown, Github, Globe } from "lucide-react";
+import { Github, Globe } from "lucide-react";
 import { playSound } from "../../utils/sound";
 
 type WorkItem = {
@@ -64,15 +64,15 @@ function WorkSection({
   title,
   items,
   showLinks = false,
-  expandable = false,
+  showDescription = true,
 }: {
   title: string;
   items: WorkItem[];
   showLinks?: boolean;
-  expandable?: boolean;
+  showDescription?: boolean;
 }) {
-  const descriptionPrefix = useId();
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+
 
   return (
     <div className="flex min-h-0 flex-col">
@@ -94,27 +94,13 @@ function WorkSection({
         {items.map((item, idx) => (
           <TiltCard
             key={`${item.title}-${idx}`}
-            onClick={expandable ? undefined : () => playSound()}
+            onClick={() => playSound()}
             className="group relative cursor-pointer rounded-2xl border-l-2 border-transparent px-3 py-3 hover:border-foreground/40 hover:bg-foreground/5 focus-within:border-foreground/40"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0 space-y-1.5">
                 <h3 className="font-serif fluid-fs-compact leading-tight text-foreground text-balance">
-                  {expandable ? (
-                    <button
-                      type="button"
-                      aria-expanded={openIndex === idx}
-                      aria-controls={`${descriptionPrefix}-${idx}`}
-                      className="flex items-center gap-2 text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-foreground/60"
-                      onClick={() => {
-                        playSound();
-                        setOpenIndex((current) => current === idx ? null : idx);
-                      }}
-                    >
-                      {item.title}
-                      <ChevronDown aria-hidden="true" className={`size-4 shrink-0 motion-safe:transition-transform ${openIndex === idx ? "rotate-180" : ""}`} />
-                    </button>
-                  ) : item.title}
+                  {item.title}
                 </h3>
                 <p className="fluid-fs-copy-xs uppercase tracking-[0.22em] text-foreground/45">
                   {item.entity}
@@ -163,9 +149,7 @@ function WorkSection({
               ) : null}
             </div>
 
-            <p id={`${descriptionPrefix}-${idx}`} className={`mt-2 fluid-fs-copy-sm leading-relaxed text-foreground/60 transition-colors duration-300 group-hover:text-foreground/80 text-pretty ${expandable && openIndex === idx ? "" : "line-clamp-2"}`}>
-              {item.description}
-            </p>
+            {showDescription && (<p className="mt-2 fluid-fs-copy-sm leading-relaxed text-foreground/60 transition-colors duration-300 group-hover:text-foreground/80 text-pretty line-clamp-2">{item.description}</p>)}
           </TiltCard>
         ))}
       </div>
@@ -193,7 +177,7 @@ export default function Works() {
 
         <div className="relative mt-6 grid min-h-0 flex-1 grid-cols-1 gap-8 md:grid-cols-2 md:grid-rows-1 lg:gap-12">
           <div className="hidden md:block absolute left-1/2 top-0 bottom-0 -translate-x-1/2 border-l border-dotted border-foreground/15" />
-          <WorkSection title="Experience" items={companyExperience} expandable />
+          <WorkSection title="Experience" items={companyExperience} showDescription={false} />
           <WorkSection title="Studio" items={freelanceSideHustles} showLinks />
         </div>
       </Container>

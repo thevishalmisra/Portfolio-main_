@@ -1,10 +1,16 @@
 [
   {
+    "title": "Software Developer Trainee",
+    "entity": "AppSquadz Software Pvt. Ltd., Noida, Uttar Pradesh",
+    "from": "July 2026",
+    "to": "Present",
+    "isCurrent": true
+  },
+  {
     "title": "Software Developer Intern",
     "entity": "Tata Steel, Jamshedpur, Jharkhand",
-    "description": "Built and deployed an AI chatbot using Google Gemini 1.5 Flash API, Next.js, React, and TypeScript, improving performance by 35%, implementing CI/CD, and delivering a production-ready solution in 4 weeks.",
     "from": "July 2025",
     "to": "Aug 2025",
-    "isCurrent": true
+    "isCurrent": false
   }
 ]
